@@ -619,7 +619,7 @@
       return {
         titulo: a.titulo,
         contenido: [
-          tituloFicha(a.titulo, a.color || "celeste"), // El jardín: información institucional → celeste
+          // El título no se repite adentro: al abrir, el renglón de la lista se vuelve el óvalo de color
           a.imagen ? h("figure", { class: "mapa" },
             imagen(a.imagen, "mapa__img"),
             h("figcaption", null,
@@ -635,7 +635,7 @@
 
     C.jardin.apartados.forEach(function (a, i) {
       var boton = h("button", { class: "enlace-indicador", type: "button" },
-        pico("pico"), h("span", null, a.titulo));
+        pico("pico"), h("span", { class: "apartado__nombre ovalo-titulo--" + (a.color || "celeste") }, a.titulo));
       var item = h("li", null, boton);
       botones.appendChild(item);
       // En forma de lista: la información se abre justo debajo del ítem tocado

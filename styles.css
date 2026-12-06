@@ -1763,3 +1763,18 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
   .sala:hover .sala__img { animation: none; }
   .sala__circulo, .sala__img, .proyecto__icono, .proyecto__img { transition: none; }
 }
+
+/* El jardín: al abrir un apartado, su nombre se convierte en el óvalo de color
+   (y la ficha de abajo no repite el título) */
+.apartados__botones .apartado__nombre { background: none; transition: background-color .2s ease, padding .2s ease; border-radius: 999px; }
+.apartados__botones .enlace-indicador[aria-expanded="true"] .apartado__nombre {
+  padding: 6px 18px 5px;
+  margin-left: 4px;
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--celeste  { background: #8fd0f2; }
+.apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--verde    { background: #8ad6c4; }
+.apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--lila     { background: #cdb6df; }
+.apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--amarillo { background: #f6c467; }
