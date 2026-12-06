@@ -1787,3 +1787,35 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 @media (min-width: 601px) {
   #proyectos .ficha__resumen { display: none; }
 }
+
+/* ================================================================
+   SALAS, PROYECTOS Y NOVEDADES COMO EL JARDÍN
+   Al abrir una ficha, el nombre de arriba se vuelve el óvalo de color
+   y la ficha no repite el título.
+   ================================================================ */
+.sala__nombre, .novedad__titulo { border-radius: 999px; transition: background-color .2s ease, padding .2s ease; }
+.sala:has([aria-expanded="true"]) .sala__nombre,
+.novedad:has([aria-expanded="true"]) .novedad__titulo {
+  display: inline-block;
+  padding: 5px 18px 4px;
+  color: var(--azul-oscuro);
+}
+.sala--lila:has([aria-expanded="true"]) .sala__nombre       { background: #cdb6df; }
+.sala--celeste:has([aria-expanded="true"]) .sala__nombre    { background: #8fd0f2; }
+.sala--verde:has([aria-expanded="true"]) .sala__nombre      { background: #8ad6c4; }
+.novedad--celeste:has([aria-expanded="true"]) .novedad__titulo  { background: #8fd0f2; }
+.novedad--verde:has([aria-expanded="true"]) .novedad__titulo    { background: #8ad6c4; }
+.novedad--lila:has([aria-expanded="true"]) .novedad__titulo     { background: #cdb6df; }
+.novedad--amarillo:has([aria-expanded="true"]) .novedad__titulo { background: #f6c467; }
+.novedad:has([aria-expanded="true"]) .novedad__titulo { margin-left: -4px; }
+
+/* Proyectos: el óvalo del nombre se vuelve el de color pleno al abrir */
+.proyecto__titulo .ovalo { transition: background-color .2s ease; }
+.proyecto--verde:has([aria-expanded="true"]) .proyecto__titulo .ovalo    { background: #8ad6c4; }
+.proyecto--celeste:has([aria-expanded="true"]) .proyecto__titulo .ovalo  { background: #8fd0f2; }
+.proyecto--lila:has([aria-expanded="true"]) .proyecto__titulo .ovalo     { background: #cdb6df; }
+.proyecto--amarillo:has([aria-expanded="true"]) .proyecto__titulo .ovalo { background: #f6c467; }
+
+/* El concepto dentro de la ficha de salas y proyectos: óvalo chico, como dato */
+.ficha__valor.ovalo { margin-top: 0; }
+.novedad:has([aria-expanded="true"]) .novedad__titulo { display: block; width: fit-content; }

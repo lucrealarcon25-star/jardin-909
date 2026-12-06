@@ -271,7 +271,6 @@
   // (fechas en óvalos de color) y los requisitos
   function fichaInscripciones(I, color) {
     return [
-      tituloFicha((I.titulo || "Inscripciones") + " " + (I.anio || ""), color),
       vacio(I.edades) ? null : h("p", null, conResaltados(I.edades)),
       vacio(I.turnos) ? null : h("p", null, conResaltados(I.turnos)),
       h("h4", { class: "insc__subtitulo" }, h("span", { class: "ovalo" }, "Cronograma")),
@@ -665,11 +664,8 @@
         contenido: h("div", { class: "ficha" },
           h("div", { class: "ficha__imagen ficha__imagen--circulo" }, imagen(s.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
-            // Sin repetir "Sala Lila": queda solo el concepto de la sala, en el óvalo de su color
-            vacio(s.valor) ? tituloFicha(s.nombre, s.id)
-              : h("h3", { class: "solapa__titulo" },
-                  h("span", { class: "ovalo-titulo ovalo-titulo--" + s.id + " ficha__concepto" }, s.valor),
-                  h("span", { class: "visualmente-oculto" }, " – " + s.nombre)),
+            // Como en El jardín: el nombre de la sala (arriba) se vuelve el óvalo al abrir; acá no se repite
+            vacio(s.valor) ? null : h("p", { class: "ficha__valor ovalo ovalo--" + s.id }, s.valor),
             vacio(s.animal) ? null : h("p", { class: "ficha__animal" }, conResaltados(s.animal)),
             bloqueTexto(s.descripcion),
             datos.childNodes.length ? datos : null
@@ -712,11 +708,8 @@
         contenido: h("div", { class: "ficha" },
           h("div", { class: "ficha__imagen" }, imagen(p.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
-            // Como en las salas: sin repetir el nombre, queda el concepto del territorio en su óvalo de color
-            vacio(p.concepto) ? tituloFicha(p.titulo, COLOR_PROYECTO[p.id])
-              : h("h3", { class: "solapa__titulo" },
-                  h("span", { class: "ovalo-titulo ovalo-titulo--" + (COLOR_PROYECTO[p.id] || "celeste") + " ficha__concepto" }, p.concepto),
-                  h("span", { class: "visualmente-oculto" }, " – " + p.titulo)),
+            // Como en El jardín: el nombre del territorio (arriba) se vuelve el óvalo al abrir; acá no se repite
+            vacio(p.concepto) ? null : h("p", { class: "ficha__valor ovalo ovalo--" + (COLOR_PROYECTO[p.id] || "celeste") }, p.concepto),
             h("p", { class: "ficha__resumen" }, conResaltados(p.resumen)),
             bloqueTexto(p.detalle)
           )
@@ -810,7 +803,7 @@
         return {
           titulo: it.titulo,
           contenido: [
-            tituloFicha(it.titulo, colorNovedad(it)),
+            // Como en El jardín: el título (arriba) se vuelve el óvalo al abrir; acá no se repite
             meta(it),
             h("p", { class: "ficha__resumen" }, conResaltados(it.resumen)),
             bloqueTexto(it.texto),
@@ -832,7 +825,7 @@
           pico("pico"), h("span", null, (N.filtros.filter(function (f) { return f.id === it.categoria; })[0] || {}).enlace || N.textoEnlace),
           h("span", { class: "visualmente-oculto" }, ": " + it.titulo));
 
-        var tarjeta = h("li", { class: "novedad" },
+        var tarjeta = h("li", { class: "novedad novedad--" + colorNovedad(it) },
           h("div", { class: "novedad__encabezado" },
             h("h3", { class: "novedad__titulo" }, it.titulo),
             meta(it),
