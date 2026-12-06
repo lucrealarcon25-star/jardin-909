@@ -1832,16 +1832,16 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 }
 .filtros__tab[aria-selected="true"]::before { display: none; }
 .filtros__tab .pico { width: 11px; height: 13px; transition: transform .2s ease; }
-.filtros__tab[aria-selected="true"] .pico { transform: rotate(90deg); }
+.filtros__tab[aria-expanded="true"] .pico { transform: rotate(90deg); }
 .filtros__nombre { border-radius: 999px; transition: background-color .2s ease, padding .2s ease; }
-.filtros__tab[aria-selected="true"] .filtros__nombre {
+.filtros__tab[aria-expanded="true"] .filtros__nombre {
   padding: 6px 18px 5px; background: #8fd0f2; color: var(--azul-oscuro); font-weight: 800; letter-spacing: 0.04em;
 }
 .modo-solapas #novedades #novedades-panel { margin-block: 14px 0; }
 @media (max-width: 600px) {
   .filtros { gap: 6px 12px; flex-wrap: nowrap; }
   .filtros__tab { font-size: 0.95rem; gap: 6px; }
-  .filtros__tab[aria-selected="true"] .filtros__nombre { padding: 5px 12px 4px; letter-spacing: 0.02em; }
+  .filtros__tab[aria-expanded="true"] .filtros__nombre { padding: 5px 12px 4px; letter-spacing: 0.02em; }
 }
 /* Pestaña sin elegir: misma letra que la elegida (solo cambia el óvalo y el pico) */
 .filtros__tab .filtros__nombre { font-weight: 800; letter-spacing: 0.04em; color: var(--azul-oscuro); }

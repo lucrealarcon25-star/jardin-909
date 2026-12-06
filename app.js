@@ -841,44 +841,34 @@
       return;
     }
 
-    // Pestañas de filtro (flechas izquierda/derecha para moverse)
+    // Comunicaciones y Experiencias funcionan como los renglones de El jardín:
+    // al entrar están cerradas; un clic abre la lista (con el óvalo) y otro clic la cierra.
+    filtros.removeAttribute("role");
+    panelTabs.removeAttribute("role");
+    panelTabs.removeAttribute("tabindex");
+    panelTabs.hidden = true;
+    var abierta = -1;
     var tabs = N.filtros.map(function (f, i) {
       var tab = h("button", {
         class: "filtros__tab",
         type: "button",
-        role: "tab",
         id: "filtro-" + f.id,
         "aria-controls": "novedades-panel",
-        "aria-selected": i === 0 ? "true" : "false",
-        tabindex: i === 0 ? "0" : "-1"
-      }, pico("pico"), h("span", { class: "filtros__nombre" }, f.texto)); // mismo sistema que las listas: pico + óvalo al elegir
-      tab.addEventListener("click", function () { activar(i, false); });
+        "aria-expanded": "false"
+      }, pico("pico"), h("span", { class: "filtros__nombre" }, f.texto));
+      tab.addEventListener("click", function () { activar(abierta === i ? -1 : i); });
       filtros.appendChild(tab);
       return tab;
     });
 
-    function activar(i, mover) {
-      tabs.forEach(function (t, j) {
-        t.setAttribute("aria-selected", String(i === j));
-        t.setAttribute("tabindex", i === j ? "0" : "-1");
-      });
+    function activar(i) {
+      abierta = i;
+      tabs.forEach(function (t, j) { t.setAttribute("aria-expanded", String(i === j)); });
+      if (i < 0) { panelTabs.hidden = true; lista.textContent = ""; actualizarTrama(); return; }
       panelTabs.setAttribute("aria-labelledby", tabs[i].id);
-      if (mover) tabs[i].focus();
+      panelTabs.hidden = false;
       pintar(N.filtros[i].id);
     }
-
-    filtros.addEventListener("keydown", function (e) {
-      var actual = tabs.indexOf(document.activeElement);
-      if (actual < 0) return;
-      var destino = null;
-      if (e.key === "ArrowRight") destino = (actual + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") destino = (actual - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") destino = 0;
-      else if (e.key === "End") destino = tabs.length - 1;
-      if (destino !== null) { e.preventDefault(); activar(destino, true); }
-    });
-
-    activar(0, false);
   }
 
   /* ---------------- 6. Contacto ---------------- */
