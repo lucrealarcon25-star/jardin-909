@@ -1843,3 +1843,6 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
   .filtros__tab { font-size: 0.95rem; gap: 6px; }
   .filtros__tab[aria-selected="true"] .filtros__nombre { padding: 5px 12px 4px; letter-spacing: 0.02em; }
 }
+/* Pestaña sin elegir: misma letra que la elegida (solo cambia el óvalo y el pico) */
+.filtros__tab .filtros__nombre { font-weight: 800; letter-spacing: 0.04em; color: var(--azul-oscuro); }
+@media (max-width: 600px) { .filtros__tab .filtros__nombre { letter-spacing: 0.02em; } }
