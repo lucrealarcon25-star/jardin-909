@@ -1754,9 +1754,10 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
   .proyecto--lila:hover .proyecto__icono     { box-shadow: 0 0 0 3px #c3a5d6; }
   .proyecto--amarillo:hover .proyecto__icono { box-shadow: 0 0 0 3px #f3af3d; }
 }
-/* Con teclado (al llegar al botón con Tab) se ve el mismo efecto, sin animación */
-.sala:focus-within .sala__circulo { transform: translateY(-5px); }
-.proyecto:focus-within .proyecto__icono { transform: translateY(-4px) rotate(-3deg); }
+/* Con teclado (al llegar al botón con Tab) se ve el mismo efecto, sin animación.
+   Solo con foco visible de teclado: al cerrar una ficha con el mouse no queda levantado. */
+.sala:has(:focus-visible) .sala__circulo { transform: translateY(-5px); }
+.proyecto:has(:focus-visible) .proyecto__icono { transform: translateY(-4px) rotate(-3deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .sala:hover .sala__img { animation: none; }
