@@ -255,7 +255,16 @@
     return h("h3", { class: "solapa__titulo" },
       h("span", { class: "ovalo-titulo ovalo-titulo--" + (color || "celeste") }, texto));
   }
-  // Color de cada proyecto, de acuerdo con su ilustración
+  // Color de una publicación: las comunicaciones son institucionales (celeste);
+  // las experiencias toman el color del territorio donde ocurren (campo "territorio").
+  function colorNovedad(it) {
+    if (it.color) return it.color;
+    if (it.territorio && COLOR_PROYECTO[it.territorio]) return COLOR_PROYECTO[it.territorio];
+    return "celeste";
+  }
+  // Color de cada territorio, según lo que representa:
+  // Puerto Sustentable → verde agua (ambiente) · Mareas Creativas → celeste (el mar)
+  // Muelle de Juegos → lila (el juego) · Faro de Historias → amarillo (la luz del faro, la lectura)
   var COLOR_PROYECTO = { "puerto-sustentable": "verde", "mareas-creativas": "celeste", "muelle-de-juegos": "lila", "faro-de-historias": "amarillo" };
 
   // Ficha de Inscripciones: mismo estilo que las demás fichas, con el cronograma
@@ -610,7 +619,7 @@
       return {
         titulo: a.titulo,
         contenido: [
-          tituloFicha(a.titulo, COLORES_TITULO[i % COLORES_TITULO.length]),
+          tituloFicha(a.titulo, a.color || "celeste"), // El jardín: información institucional → celeste
           a.imagen ? h("figure", { class: "mapa" },
             imagen(a.imagen, "mapa__img"),
             h("figcaption", null,
@@ -781,7 +790,7 @@
       }
 
       var solapa = crearSolapa(N.titulo, visibles.map(function (it, n) {
-        if (it.inscripciones) return { titulo: it.titulo, contenido: fichaInscripciones(it.inscripciones, COLORES_TITULO[n % COLORES_TITULO.length]) };
+        if (it.inscripciones) return { titulo: it.titulo, contenido: fichaInscripciones(it.inscripciones, colorNovedad(it)) };
         var enlace = (it.enlace && !vacio(it.enlace.url))
           ? h("p", null, h("a", { class: "enlace-texto", href: it.enlace.url, target: "_blank", rel: "noopener" },
               it.enlace.texto || "Ver documento", h("span", { class: "visualmente-oculto" }, " (se abre en una pestaña nueva)")))
@@ -789,7 +798,7 @@
         return {
           titulo: it.titulo,
           contenido: [
-            tituloFicha(it.titulo, COLORES_TITULO[n % COLORES_TITULO.length]),
+            tituloFicha(it.titulo, colorNovedad(it)),
             meta(it),
             h("p", { class: "ficha__resumen" }, conResaltados(it.resumen)),
             bloqueTexto(it.texto),

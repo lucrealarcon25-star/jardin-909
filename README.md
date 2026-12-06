@@ -76,6 +76,23 @@ Al abrir la página, el pingüino se arma pieza por pieza, salta y aterriza (se 
 
 El video original (4K, fondo crema) se convirtió a 1280 px con fondo blanco para que se funda con la trama.
 
+## Criterio de color
+
+Los colores salen de la paleta de la marca y cada uno tiene un sentido:
+
+| Color | Significado | Dónde se usa |
+|---|---|---|
+| **Azul** | La identidad institucional (es el azul del logo) | Títulos, textos y enlaces |
+| **Celeste** | Lo institucional e informativo: el cielo, el mar y la bandera, ligados al nombre "Malvinas Argentinas" | Fichas de El jardín, Comunicaciones, Contacto, subtítulos; también el territorio Mareas Creativas (el mar) y la Sala Celeste |
+| **Verde agua** | El ambiente y el cuidado | Puerto Sustentable y sus experiencias (Las 3 R); Sala Verde |
+| **Lila** | El juego | Muelle de Juegos; Sala Lila |
+| **Amarillo** | La luz del faro: la lectura y la guía | Faro de Historias y sus experiencias (Lecturas que viajan); los picos y botones que indican hacia dónde ir |
+| **Crema** | El fondo cálido de las piezas de la marca | Fondo de la página, fichas y pie |
+
+- Las **salas** usan su propio color (lila, celeste y verde).
+- Las **experiencias** de Novedades toman el color del territorio donde ocurren (campo `territorio` en `contenido.js`); las **comunicaciones** van en celeste.
+- Las fechas de **Inscripciones 2027** usan los mismos colores que la pieza de Instagram de inscripciones, para que las familias reconozcan la misma información en los dos medios.
+
 ## Sistema visual de Instagram
 
 Fondo crema (`--crema`), la trama suave de fondo y también en el pie y el óvalo celeste (clase `.ovalo`) que envuelve una palabra, como en las piezas de redes: el valor de cada sala (con el color de la sala), los nombres de los proyectos (con el color de su ilustración), los títulos de Contacto, las fechas de Inscripciones y los títulos de todas las fichas desplegables (celeste, verde agua, lila o amarillo). En `contenido.js`, una palabra entre dobles corchetes `[[así]]` aparece dentro del óvalo.

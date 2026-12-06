@@ -267,6 +267,7 @@ window.CONTENIDO = {
           anio: "2027",
           edades: "Recibimos a niñas y niños de **2 a 5 años**.",
           turnos: "**Turno mañana** de 8:00 a 12:00 · **Turno tarde** de 13:00 a 17:00",
+          // Los colores de las fechas son los mismos de la pieza de Instagram de inscripciones
           etapas: [
             { fechas: "Del 12 al 23 de octubre", nombre: "Ratificación y hermanos", detalle: "Ratificación de matrícula 2027 y preinscripción de hermanas y hermanos.", color: "verde" },
             { fechas: "Del 9 al 20 de noviembre", nombre: "Ingreso y pases", detalle: "Inscripción por ingreso general y pases.", color: "lila" },
@@ -301,6 +302,7 @@ window.CONTENIDO = {
       },
       {
         titulo: "Las 3 R en el Puerto Sustentable",
+        territorio: "puerto-sustentable", // la experiencia toma el color de su territorio
         categoria: "experiencias",
         fecha: "",
         resumen: "Reducir, reutilizar y reciclar para cuidar el ambiente.",
@@ -310,6 +312,7 @@ window.CONTENIDO = {
       },
       {
         titulo: "Lecturas que viajan",
+        territorio: "faro-de-historias", // la experiencia toma el color de su territorio
         categoria: "experiencias",
         fecha: "",
         resumen: "Los libros del Faro de Historias llegan a las casas.",
