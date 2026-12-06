@@ -4,9 +4,9 @@
 |---|---|
 | `logo/logo-jardin-909.png` | Listo (del archivo de marca, fondo transparente). Ideal reemplazarlo por SVG |
 | `ilustraciones/pinguino.png` | Listo (el mismo pingüino del logo) |
-| `salas/sala-lila-caballito.png` | Listo (ícono original, sin cambios) |
-| `salas/sala-verde-delfin.png` | Listo |
-| `salas/sala-celeste-estrella.png` | Listo |
+| `salas/sala-lila-caballito-transparente.png` | Listo (ícono original, sin cambios) |
+| `salas/sala-verde-delfin-transparente.png` | Listo |
+| `salas/sala-celeste-estrella-transparente.png` | Listo |
 | `proyectos/*.png` | Listos: panel original de cada cartel (reciclaje, ola, muelle, faro) |
 | `mapa/mapa-del-jardin-2026.webp` | Listo: mapa del jardín (se abre en "Nuestro jardín → Mapa del jardín") |
 | `tramas/trama-marina.png` | Listo: módulo de la trama de la marca (se repite sin cortes) |

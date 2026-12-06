@@ -681,8 +681,11 @@
         h("span", { class: "enlace-pico__texto" }, C.salas.textoEnlace),
         h("span", { class: "visualmente-oculto" }, " – " + s.nombre));
 
+      // El círculo también abre la ficha (el botón sigue siendo el acceso con teclado)
+      var circulo = h("div", { class: "sala__circulo" }, imagen(s.imagen, "sala__img"));
+      circulo.addEventListener("click", function () { boton.click(); });
       lista.appendChild(h("li", { class: "sala sala--" + s.id },
-        h("div", { class: "sala__circulo" }, imagen(s.imagen, "sala__img")),
+        circulo,
         h("h3", { class: "sala__nombre" }, s.nombre),
         boton
       ));
@@ -728,8 +731,10 @@
         h("span", { class: "enlace-pico__texto" }, C.proyectos.textoEnlace),
         h("span", { class: "visualmente-oculto" }, " – " + p.titulo));
 
-      var tarjeta = h("li", { class: "proyecto" },
-        h("div", { class: "proyecto__icono" }, imagen(p.imagen, "proyecto__img")),
+      var icono = h("div", { class: "proyecto__icono" }, imagen(p.imagen, "proyecto__img"));
+      icono.addEventListener("click", function () { boton.click(); });
+      var tarjeta = h("li", { class: "proyecto proyecto--" + (COLOR_PROYECTO[p.id] || "celeste") },
+        icono,
         h("div", { class: "proyecto__texto" },
           h("h3", { class: "proyecto__titulo" }, h("span", { class: "ovalo ovalo--" + (COLOR_PROYECTO[p.id] || "celeste") }, p.titulo)),
           h("p", { class: "proyecto__resumen" }, p.resumen),

@@ -1721,3 +1721,44 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
   .insc__etapa { grid-template-columns: 1fr; row-gap: 6px; }
   .insc__fechas { white-space: normal; border-radius: 14px; }
 }
+
+/* ================================================================
+   AL PASAR EL MOUSE: salas y territorios
+   Salas: el círculo se pinta con el color de la sala y el animal "nada".
+   Territorios: el ícono sube, se agranda y se marca con el color del territorio.
+   Al tocar el círculo o el ícono se abre la ficha.
+   ================================================================ */
+.sala__circulo, .proyecto__icono { cursor: pointer; }
+.sala__circulo { transition: background-color .3s ease, border-color .3s ease, transform .3s ease; }
+.sala__img { transition: transform .4s ease; }
+.proyecto__icono { transition: transform .3s ease, box-shadow .3s ease; }
+.proyecto__img { transition: transform .4s ease; }
+
+@keyframes nadar {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25%      { transform: translateY(-5px) rotate(-7deg); }
+  75%      { transform: translateY(3px) rotate(6deg); }
+}
+
+@media (hover: hover) {
+  .sala:hover .sala__circulo { transform: translateY(-5px); }
+  .sala:hover .sala__img { animation: nadar 1.4s ease-in-out infinite; }
+  .sala--lila:hover .sala__circulo    { background-color: #e2d4ee; border-color: #c3a5d6; }
+  .sala--celeste:hover .sala__circulo { background-color: #d4edfb; border-color: #81c9ef; }
+  .sala--verde:hover .sala__circulo   { background-color: #cfeee6; border-color: #7ad0bc; }
+
+  .proyecto:hover .proyecto__icono { transform: translateY(-4px) rotate(-3deg); }
+  .proyecto:hover .proyecto__img { transform: scale(1.08); }
+  .proyecto--verde:hover .proyecto__icono    { box-shadow: 0 0 0 3px #7ad0bc; }
+  .proyecto--celeste:hover .proyecto__icono  { box-shadow: 0 0 0 3px #81c9ef; }
+  .proyecto--lila:hover .proyecto__icono     { box-shadow: 0 0 0 3px #c3a5d6; }
+  .proyecto--amarillo:hover .proyecto__icono { box-shadow: 0 0 0 3px #f3af3d; }
+}
+/* Con teclado (al llegar al botón con Tab) se ve el mismo efecto, sin animación */
+.sala:focus-within .sala__circulo { transform: translateY(-5px); }
+.proyecto:focus-within .proyecto__icono { transform: translateY(-4px) rotate(-3deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sala:hover .sala__img { animation: none; }
+  .sala__circulo, .sala__img, .proyecto__icono, .proyecto__img { transition: none; }
+}

@@ -164,7 +164,7 @@ window.CONTENIDO = {
       {
         id: "lila",
         nombre: "Sala Lila",
-        imagen: { src: "assets/salas/sala-lila-caballito.png", alt: "Caballito de mar geométrico, símbolo de la Sala Lila" },
+        imagen: { src: "assets/salas/sala-lila-caballito-transparente.png", alt: "Caballito de mar geométrico, símbolo de la Sala Lila" },
         // Valor y texto del animal tomados del brandboard.
         valor: "Exploración",
         animal: "**Caballito de mar.** Es un animal de tamaño reducido que habita la **costa bonaerense y patagónica**. **Explora su entorno** aferrándose con su cola a restos de algas y viaja a nuevos microhábitats de forma **pausada y minuciosa**. Así aprenden las niñas y los niños de esta sala: **explorando, tocando y manipulando** materiales concretos.",
@@ -177,7 +177,7 @@ window.CONTENIDO = {
       {
         id: "celeste",
         nombre: "Sala Celeste",
-        imagen: { src: "assets/salas/sala-celeste-estrella.png", alt: "Estrella de mar geométrica, símbolo de la Sala Celeste" },
+        imagen: { src: "assets/salas/sala-celeste-estrella-transparente.png", alt: "Estrella de mar geométrica, símbolo de la Sala Celeste" },
         valor: "Abstracción",
         animal: "**Estrella de mar.** Puede **fragmentarse y regenerarse**, lo que remite a la deconstrucción y reorganización de formas del **pensamiento abstracto**. A esta edad, las niñas y los niños comienzan a **hacer asociaciones** sin necesidad de tener el objeto presente.",
         descripcion: "", // PENDIENTE
@@ -189,7 +189,7 @@ window.CONTENIDO = {
       {
         id: "verde",
         nombre: "Sala Verde",
-        imagen: { src: "assets/salas/sala-verde-delfin.png", alt: "Delfín geométrico, símbolo de la Sala Verde" },
+        imagen: { src: "assets/salas/sala-verde-delfin-transparente.png", alt: "Delfín geométrico, símbolo de la Sala Verde" },
         valor: "Curiosidad",
         animal: "**Delfín.** Es uno de los cetáceos característicos de la **costa bonaerense**. Los ejemplares jóvenes suelen **asomarse y seguir la trayectoria de las olas** costeras. Así son las niñas y los niños de esta sala: **preguntan “¿por qué?”** y **relacionan lo que descubren** con lo que ya conocen.",
         descripcion: "", // PENDIENTE
