@@ -712,7 +712,11 @@
         contenido: h("div", { class: "ficha" },
           h("div", { class: "ficha__imagen" }, imagen(p.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
-            tituloFicha(p.titulo, COLOR_PROYECTO[p.id]),
+            // Como en las salas: sin repetir el nombre, queda el concepto del territorio en su óvalo de color
+            vacio(p.concepto) ? tituloFicha(p.titulo, COLOR_PROYECTO[p.id])
+              : h("h3", { class: "solapa__titulo" },
+                  h("span", { class: "ovalo-titulo ovalo-titulo--" + (COLOR_PROYECTO[p.id] || "celeste") + " ficha__concepto" }, p.concepto),
+                  h("span", { class: "visualmente-oculto" }, " – " + p.titulo)),
             h("p", { class: "ficha__resumen" }, conResaltados(p.resumen)),
             bloqueTexto(p.detalle)
           )

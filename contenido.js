@@ -209,6 +209,7 @@ window.CONTENIDO = {
     items: [
       {
         id: "puerto-sustentable",
+        concepto: "Ambiente y cuidado", // título de la ficha (como el concepto de cada sala)
         titulo: "Puerto Sustentable",
         resumen: "Exploramos el cuidado del ambiente y nuestro entorno.",
         detalle: "El Puerto Sustentable es el territorio del **ambiente y el cuidado**. Desde la **Educación Ambiental Integral**, las niñas y los niños exploran la tierra y sus texturas, observan, preguntan y construyen junto a sus docentes **hábitos de cuidado** del entorno y de los demás. Aunque el jardín cuenta con poco espacio verde, el ambiente ocupa un **lugar central** en nuestra propuesta.",
@@ -216,6 +217,7 @@ window.CONTENIDO = {
       },
       {
         id: "mareas-creativas",
+        concepto: "Expresión artística", // título de la ficha (como el concepto de cada sala)
         titulo: "Mareas Creativas",
         resumen: "Arte, expresión y nuevas formas de comunicar.",
         detalle: "Mareas Creativas reúne **la expresión artística, la música, el cuerpo y el movimiento** como **lenguajes para expresarse y comunicarse**. **Valoramos el proceso tanto como el resultado**, porque una experiencia artística no siempre termina en un trabajo para la carpeta y muchas veces deja **una huella en toda la sala**.",
@@ -223,6 +225,7 @@ window.CONTENIDO = {
       },
       {
         id: "muelle-de-juegos",
+        concepto: "Juego", // título de la ficha (como el concepto de cada sala)
         titulo: "Muelle de Juegos",
         resumen: "El juego como motor de aprendizajes compartidos.",
         detalle: "El Muelle de Juegos es **el patio, el espacio del juego**. Sus rampas y desniveles lo convierten en un **verdadero muelle** donde las niñas y los niños suben, bajan, miran desde lo alto y recorren distintos planos, lo que enriquece tanto el **juego simbólico** como el **juego corporal y de movimiento**. Allí se proponen **juegos dramáticos, de construcción y con reglas**, en los que aprenden a negociar, ponerse de acuerdo y **convivir con otros**.",
@@ -230,6 +233,7 @@ window.CONTENIDO = {
       },
       {
         id: "faro-de-historias",
+        concepto: "Literatura", // título de la ficha (como el concepto de cada sala)
         titulo: "Faro de Historias",
         resumen: "La lectura como puente hacia nuevos mundos.",
         detalle: "El Faro de Historias es la **biblioteca del jardín**, el lugar de la **literatura**. Allí compartimos cuentos, relatos y poesías y disfrutamos de la **lectura en voz alta**. Con los cuadernos y las **bolsas viajeras literarias**, los libros también llegan a las casas para que la lectura se comparta **en familia**.",

@@ -1781,3 +1781,9 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 
 /* Salas: el concepto (Exploración, Abstracción, Curiosidad) es el título de la ficha */
 .ficha__concepto { text-transform: uppercase; letter-spacing: 0.12em; font-size: 1rem; }
+
+/* Proyectos: en computadora la frase corta ya se lee en la lista; en la ficha no se repite.
+   En celular la lista no la muestra, así que en la ficha queda. */
+@media (min-width: 601px) {
+  #proyectos .ficha__resumen { display: none; }
+}
