@@ -1652,3 +1652,19 @@ h3,
 
 /* Sin la línea celeste debajo del encabezado (arriba de cada sección) */
 .seccion__interior::before { display: none; }
+
+/* ---------- Trama ordenada solo en el zócalo (pie); el resto de la página, beige liso ---------- */
+main > .trama { display: none; }
+.pie { position: relative; isolation: isolate; }
+.pie::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/tramas/trama-formas-ordenada.png") repeat;
+  background-size: 360px 200px;
+  background-position: center calc(50% - 50px); /* una fila entera, centrada en el zócalo */
+  opacity: 0.3;
+  pointer-events: none;
+}
+@media (max-width: 600px) { .pie::before { background-size: 270px 150px; } }
