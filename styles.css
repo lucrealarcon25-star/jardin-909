@@ -879,8 +879,8 @@ main { position: relative; isolation: isolate; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("assets/tramas/trama-formas-dispersa.png") repeat;
-  background-size: 900px 620px; /* formas grandes y dispersas */
+  background: url("assets/tramas/trama-formas-ordenada.png") repeat;
+  background-size: 720px 400px; /* formas grandes en filas ordenadas: lila, verde agua, celeste */
   opacity: var(--trama-secciones);
   transition: opacity .4s ease;
   pointer-events: none;
@@ -893,7 +893,7 @@ main { position: relative; isolation: isolate; }
 .contacto-mapa__marco { background-color: var(--blanco); }
 
 @media (max-width: 600px) {
-  .trama { background-size: 540px 372px; }
+  .trama { background-size: 432px 240px; }
 }
 
 /* ================================================================
