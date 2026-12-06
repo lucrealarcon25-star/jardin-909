@@ -1677,3 +1677,27 @@ main > .trama { display: none; }
 /* Óvalos dentro de un texto (fechas de Inscripciones, etc.) y en los títulos de Contacto */
 p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertical-align: 1px; }
 .contacto__titulo .ovalo { font-size: 0.75rem; margin-bottom: 4px; }
+
+/* ---------- Títulos de las fichas desplegables dentro de un óvalo de color ----------
+   Como los rótulos de las piezas de Instagram: celeste, verde agua, lila o amarillo, texto azul. */
+.solapa__titulo { line-height: 1; }
+.ovalo-titulo {
+  display: inline-block;
+  padding: 8px 20px 7px;
+  border-radius: 999px;
+  color: var(--azul-oscuro);
+  font-family: var(--fuente);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  font-variation-settings: normal;
+}
+.ovalo-titulo--celeste  { background: #8fd0f2; }
+.ovalo-titulo--verde    { background: #8ad6c4; }
+.ovalo-titulo--lila     { background: #cdb6df; }
+.ovalo-titulo--amarillo { background: #f6c467; }
+@media (max-width: 600px) { .ovalo-titulo { font-size: 1rem; padding: 7px 16px 6px; } }
+
+/* Óvalo chico amarillo (proyecto Faro de Historias) */
+.ovalo--amarillo { background: #fbe2b0; }

@@ -78,7 +78,7 @@ El video original (4K, fondo crema) se convirtió a 1280 px con fondo blanco par
 
 ## Sistema visual de Instagram
 
-Fondo crema (`--crema`), la trama suave de fondo y también en el pie y el óvalo celeste (clase `.ovalo`) que envuelve una palabra, como en las piezas de redes: el valor de cada sala (con el color de la sala), los nombres de los proyectos, los títulos de Contacto y las fechas de Inscripciones. En `contenido.js`, una palabra entre dobles corchetes `[[así]]` aparece dentro del óvalo.
+Fondo crema (`--crema`), la trama suave de fondo y también en el pie y el óvalo celeste (clase `.ovalo`) que envuelve una palabra, como en las piezas de redes: el valor de cada sala (con el color de la sala), los nombres de los proyectos (con el color de su ilustración), los títulos de Contacto, las fechas de Inscripciones y los títulos de todas las fichas desplegables (celeste, verde agua, lila o amarillo). En `contenido.js`, una palabra entre dobles corchetes `[[así]]` aparece dentro del óvalo.
 
 ## Trama de fondo
 

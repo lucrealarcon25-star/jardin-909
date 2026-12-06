@@ -248,6 +248,16 @@
     };
   }
 
+  // Título de una ficha desplegable dentro de un óvalo con un color de la paleta
+  // (celeste, verde agua, lila o amarillo), como en las piezas de Instagram.
+  var COLORES_TITULO = ["celeste", "verde", "lila", "amarillo"];
+  function tituloFicha(texto, color) {
+    return h("h3", { class: "solapa__titulo" },
+      h("span", { class: "ovalo-titulo ovalo-titulo--" + (color || "celeste") }, texto));
+  }
+  // Color de cada proyecto, de acuerdo con su ilustración
+  var COLOR_PROYECTO = { "puerto-sustentable": "verde", "mareas-creativas": "celeste", "muelle-de-juegos": "lila", "faro-de-historias": "amarillo" };
+
   function formatoFecha(iso) {
     if (vacio(iso)) return "";
     var f = new Date(iso + "T12:00:00");
@@ -575,11 +585,11 @@
     var contenedor = $("#jardin-apartados");
     var botones = h("ul", { class: "apartados__botones" });
 
-    var solapa = crearSolapa(C.jardin.titulo, C.jardin.apartados.map(function (a) {
+    var solapa = crearSolapa(C.jardin.titulo, C.jardin.apartados.map(function (a, i) {
       return {
         titulo: a.titulo,
         contenido: [
-          h("h3", { class: "solapa__titulo" }, a.titulo),
+          tituloFicha(a.titulo, COLORES_TITULO[i % COLORES_TITULO.length]),
           a.imagen ? h("figure", { class: "mapa" },
             imagen(a.imagen, "mapa__img"),
             h("figcaption", null,
@@ -625,7 +635,7 @@
         contenido: h("div", { class: "ficha" },
           h("div", { class: "ficha__imagen ficha__imagen--circulo" }, imagen(s.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
-            h("h3", { class: "solapa__titulo" }, s.nombre),
+            tituloFicha(s.nombre, s.id),
             vacio(s.valor) ? null : h("p", { class: "ficha__valor ovalo--" + s.id }, s.valor),
             vacio(s.animal) ? null : h("p", { class: "ficha__animal" }, conResaltados(s.animal)),
             bloqueTexto(s.descripcion),
@@ -666,7 +676,7 @@
         contenido: h("div", { class: "ficha" },
           h("div", { class: "ficha__imagen" }, imagen(p.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
-            h("h3", { class: "solapa__titulo" }, p.titulo),
+            tituloFicha(p.titulo, COLOR_PROYECTO[p.id]),
             h("p", { class: "ficha__resumen" }, conResaltados(p.resumen)),
             bloqueTexto(p.detalle)
           )
@@ -691,7 +701,7 @@
       var tarjeta = h("li", { class: "proyecto" },
         h("div", { class: "proyecto__icono" }, imagen(p.imagen, "proyecto__img")),
         h("div", { class: "proyecto__texto" },
-          h("h3", { class: "proyecto__titulo" }, h("span", { class: "ovalo" }, p.titulo)),
+          h("h3", { class: "proyecto__titulo" }, h("span", { class: "ovalo ovalo--" + (COLOR_PROYECTO[p.id] || "celeste") }, p.titulo)),
           h("p", { class: "proyecto__resumen" }, p.resumen),
           boton
         )
@@ -749,7 +759,7 @@
         return;
       }
 
-      var solapa = crearSolapa(N.titulo, visibles.map(function (it) {
+      var solapa = crearSolapa(N.titulo, visibles.map(function (it, n) {
         var enlace = (it.enlace && !vacio(it.enlace.url))
           ? h("p", null, h("a", { class: "enlace-texto", href: it.enlace.url, target: "_blank", rel: "noopener" },
               it.enlace.texto || "Ver documento", h("span", { class: "visualmente-oculto" }, " (se abre en una pestaña nueva)")))
@@ -757,7 +767,7 @@
         return {
           titulo: it.titulo,
           contenido: [
-            h("h3", { class: "solapa__titulo" }, it.titulo),
+            tituloFicha(it.titulo, COLORES_TITULO[n % COLORES_TITULO.length]),
             meta(it),
             h("p", { class: "ficha__resumen" }, conResaltados(it.resumen)),
             bloqueTexto(it.texto),
