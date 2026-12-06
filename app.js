@@ -757,6 +757,7 @@
     var filtros = $("#novedades-filtros");
     var panelTabs = $("#novedades-panel");
     var lista = $("#novedades-lista");
+    lista.classList.add("apartados__botones"); // mismo estilo de lista que El jardín
     var lugarSolapa = h("div");
     lista.insertAdjacentElement("afterend", lugarSolapa);
 
@@ -811,35 +812,24 @@
           ]
         };
       }), {
-        // La ficha se abre justo debajo de la publicación elegida
+        // Como en El jardín: la ficha se abre adentro del renglón de la publicación elegida
         ubicar: function (i) {
-          var li = tarjetas[i];
-          if (li && li.nextSibling !== lugarFicha) li.insertAdjacentElement("afterend", lugarFicha);
+          if (tarjetas[i] && solapa.nodo.parentNode !== tarjetas[i]) tarjetas[i].appendChild(solapa.nodo);
         }
       });
       var tarjetas = [];
-      var lugarFicha = h("li", { class: "novedades__solapa" });
 
+      // Lista igual a la de El jardín: un renglón por publicación, con el pico amarillo;
+      // al abrir, el título se vuelve el óvalo de color. La frase corta se lee adentro de la ficha.
       visibles.forEach(function (it, i) {
         var boton = h("button", { class: "enlace-indicador", type: "button" },
-          pico("pico"), h("span", null, (N.filtros.filter(function (f) { return f.id === it.categoria; })[0] || {}).enlace || N.textoEnlace),
-          h("span", { class: "visualmente-oculto" }, ": " + it.titulo));
-
-        var tarjeta = h("li", { class: "novedad novedad--" + colorNovedad(it) },
-          h("div", { class: "novedad__encabezado" },
-            h("h3", { class: "novedad__titulo" }, it.titulo),
-            meta(it),
-            boton
-          ),
-          h("p", { class: "novedad__resumen" }, conResaltados(it.resumen))
-        );
+          pico("pico"), h("span", { class: "apartado__nombre ovalo-titulo--" + colorNovedad(it) }, it.titulo));
+        var tarjeta = h("li", null, boton);
         tarjetas.push(tarjeta);
         lista.appendChild(tarjeta);
         solapa.conectar(boton, i);
       });
-
-      lugarFicha.appendChild(solapa.nodo);
-      lista.appendChild(lugarFicha);
+      if (tarjetas[0]) tarjetas[0].appendChild(solapa.nodo);
     }
 
     // Sin filtros: se muestran todas las publicaciones, sin pestañas ni categoría

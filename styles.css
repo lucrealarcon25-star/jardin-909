@@ -1706,7 +1706,7 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 .insc__subtitulo { margin-top: 20px; font-family: var(--fuente); font-variation-settings: normal; }
 .insc__cronograma, .insc__requisitos { list-style: none; margin: 10px 0 0; padding: 0; }
 .insc__etapa {
-  display: grid; grid-template-columns: 410px 1fr; align-items: baseline; column-gap: 16px;
+  display: grid; grid-template-columns: 1fr; row-gap: 6px; align-items: baseline;
   padding: 10px 0; border-top: 1px solid var(--linea);
 }
 .insc__etapa:last-child { border-bottom: 1px solid var(--linea); }
