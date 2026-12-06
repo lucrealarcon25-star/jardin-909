@@ -90,7 +90,7 @@ window.CONTENIDO = {
       imagenFinal: "assets/video/pinguino-final.png",
       descripcion: "El pingüino del jardín se arma pieza por pieza",
       repetir: false,     // false = se arma una vez y queda fijo (recomendado)
-      velocidad: 1.6      // 1 = velocidad original (8 s); 1.6 = más rápido (unos 5 s)
+      velocidad: 2.4      // 1 = velocidad original (8 s); 2.4 = mucho más rápido (unos 3,3 s)
     }
   },
 
