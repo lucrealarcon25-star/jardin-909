@@ -1846,3 +1846,34 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 /* Pestaña sin elegir: misma letra que la elegida (solo cambia el óvalo y el pico) */
 .filtros__tab .filtros__nombre { font-weight: 800; letter-spacing: 0.04em; color: var(--azul-oscuro); }
 @media (max-width: 600px) { .filtros__tab .filtros__nombre { letter-spacing: 0.02em; } }
+
+/* ---------- Novedades: Comunicaciones y Experiencias como la lista de El jardín ----------
+   Un renglón debajo del otro, con la misma letra y líneas; al abrir uno, sus publicaciones
+   aparecen debajo, un poco corridas hacia adentro. */
+.filtros,
+.modo-solapas .filtros {
+  display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
+  max-width: 760px; margin-top: 26px; border-top: 1px solid var(--linea);
+}
+.filtros__tab {
+  width: 100%; justify-content: flex-start; text-align: left;
+  padding: 16px 4px; gap: 10px;
+  font-size: 1.0625rem;
+  border-bottom: 1px solid var(--linea) !important;
+}
+.filtros__tab .filtros__nombre { font-weight: 700; letter-spacing: normal; }
+.filtros__tab[aria-expanded="true"] .filtros__nombre { font-weight: 800; letter-spacing: 0.04em; }
+.filtros__tab .pico { width: 11px; height: 13px; }
+.filtros > #novedades-panel,
+.modo-solapas #novedades .filtros > #novedades-panel { margin: 0; padding: 0 0 8px 26px; }
+.filtros > #novedades-panel .apartados__botones { border-top: 0; }
+@media (max-width: 600px) {
+  .filtros { gap: 0; }
+  .filtros__tab { font-size: 1rem; padding: 15px 2px; }
+  .filtros > #novedades-panel { padding-left: 18px; }
+}
+.filtros, .filtros__tab, .filtros > #novedades-panel { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.filtros > #novedades-panel { width: 100%; }
+/* El zoom del renglón al pasar/enfocar no debe hacer que la página se ensanche */
+.filtros > #novedades-panel .enlace-indicador { width: 100%; max-width: 100%; transform-origin: left center; }
+#novedades .seccion__interior { overflow-x: clip; }

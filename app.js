@@ -866,6 +866,8 @@
       tabs.forEach(function (t, j) { t.setAttribute("aria-expanded", String(i === j)); });
       if (i < 0) { panelTabs.hidden = true; lista.textContent = ""; actualizarTrama(); return; }
       panelTabs.setAttribute("aria-labelledby", tabs[i].id);
+      // Como en El jardín: las publicaciones se abren justo debajo del renglón elegido
+      tabs[i].insertAdjacentElement("afterend", panelTabs);
       panelTabs.hidden = false;
       pintar(N.filtros[i].id);
     }
