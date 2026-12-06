@@ -258,6 +258,57 @@
   // Color de cada proyecto, de acuerdo con su ilustración
   var COLOR_PROYECTO = { "puerto-sustentable": "verde", "mareas-creativas": "celeste", "muelle-de-juegos": "lila", "faro-de-historias": "amarillo" };
 
+  // Ficha de Inscripciones con el diseño de la pieza de Instagram
+  function banderita(color) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 40 48");
+    svg.setAttribute("class", "insc__bandera insc__bandera--" + color);
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = '<line x1="8" y1="4" x2="12" y2="44" stroke="#185d9f" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="5" r="3.5" fill="#185d9f"/><circle cx="12" cy="44" r="3.5" fill="#185d9f"/>' +
+      '<path d="M10 7 L36 14 L11 24 Z" class="insc__bandera-tela"/>';
+    return svg;
+  }
+  function formaRequisito(forma) {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 40 40");
+    svg.setAttribute("class", "insc__forma");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = forma === "triangulo"
+      ? '<path d="M38 4 L38 36 L4 20 Z" fill="#cdb6df"/>'
+      : '<path d="M6 14 Q6 6 14 6 L34 4 L34 36 L6 36 Z" fill="#7ad0bc"/>';
+    return svg;
+  }
+  function fichaInscripciones(I) {
+    var colores = ["celeste", "amarillo", "lila", "verde"];
+    var anio = h("span", { class: "insc__anio" });
+    String(I.anio || "").split("").forEach(function (c, i) {
+      anio.appendChild(h("span", { class: "insc__digito insc__digito--" + colores[i % colores.length] }, c));
+    });
+    var pinguino = C.pie && C.pie.pinguino ? h("img", { class: "insc__pinguino", src: C.pie.pinguino, alt: "" }) : null;
+    return h("div", { class: "insc" },
+      h("p", { class: "insc__antetitulo" }, C.sitio.nombre, h("br"), C.sitio.denominacion + ", Morón"),
+      h("h3", { class: "insc__titulo" }, h("span", null, I.titulo), anio),
+      h("p", { class: "insc__edades" }, h("span", { class: "ovalo-titulo ovalo-titulo--celeste" }, I.edades)),
+      vacio(I.turnos) ? null : h("p", { class: "insc__turnos" }, conResaltados(I.turnos)),
+      pinguino,
+      h("ol", { class: "insc__camino" }, (I.etapas || []).map(function (e) {
+        return h("li", { class: "insc__etapa" },
+          banderita(e.color),
+          h("span", { class: "ovalo-titulo ovalo-titulo--" + e.color + " insc__fechas" }, e.fechas),
+          h("strong", { class: "insc__nombre" }, e.nombre),
+          h("span", { class: "insc__detalle" }, e.detalle));
+      })),
+      h("div", { class: "insc__requisitos" },
+        h("h4", { class: "insc__req-titulo" }, "Requisitos y documentación"),
+        h("ul", { class: "insc__req-lista" }, (I.requisitos || []).map(function (r) {
+          return h("li", { class: "insc__req" }, formaRequisito(r.forma),
+            h("span", null, h("strong", null, r.nombre), h("span", { class: "insc__detalle" }, r.detalle)));
+        }))),
+      vacio(I.consultas) ? null : h("p", { class: "insc__consultas" }, conResaltados(I.consultas))
+    );
+  }
+
   function formatoFecha(iso) {
     if (vacio(iso)) return "";
     var f = new Date(iso + "T12:00:00");
@@ -760,6 +811,7 @@
       }
 
       var solapa = crearSolapa(N.titulo, visibles.map(function (it, n) {
+        if (it.inscripciones) return { titulo: it.titulo, contenido: fichaInscripciones(it.inscripciones) };
         var enlace = (it.enlace && !vacio(it.enlace.url))
           ? h("p", null, h("a", { class: "enlace-texto", href: it.enlace.url, target: "_blank", rel: "noopener" },
               it.enlace.texto || "Ver documento", h("span", { class: "visualmente-oculto" }, " (se abre en una pestaña nueva)")))

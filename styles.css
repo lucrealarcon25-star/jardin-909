@@ -1701,3 +1701,88 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 
 /* Óvalo chico amarillo (proyecto Faro de Historias) */
 .ovalo--amarillo { background: #fbe2b0; }
+
+/* ================================================================
+   FICHA DE INSCRIPCIONES con el diseño de la pieza de Instagram
+   ================================================================ */
+.insc { position: relative; color: var(--azul-texto); }
+.insc > * + * { margin-top: 14px; }
+.insc__antetitulo {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  line-height: 1.5; color: var(--gris-suave);
+}
+.insc__titulo {
+  font-family: var(--fuente-titulos);
+  font-variation-settings: "slnt" 0, "wght" 800;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+.insc__titulo > span:first-child { display: block; }
+.insc__anio { display: block; }
+.insc__digito--celeste { color: #81c9ef; }
+.insc__digito--amarillo { color: #f3af3d; }
+.insc__digito--lila { color: #c3a5d6; }
+.insc__digito--verde { color: #7ad0bc; }
+.insc__edades { margin-top: 18px; }
+.insc__turnos { font-size: 0.95rem; }
+.insc__pinguino { position: absolute; top: 4px; right: 8px; width: clamp(70px, 9vw, 110px); height: auto; margin: 0; }
+
+/* Recorrido de fechas: tres etapas unidas por una línea punteada */
+.insc__camino {
+  position: relative;
+  list-style: none; margin: 30px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+}
+.insc__camino::before {
+  content: ""; position: absolute; left: 14px; right: 14px; top: 24px;
+  border-top: 3px dashed #8fd0f2; z-index: 0;
+}
+.insc__etapa { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.insc__bandera { width: 34px; height: 42px; }
+.insc__bandera--verde .insc__bandera-tela { fill: #7ad0bc; }
+.insc__bandera--lila .insc__bandera-tela { fill: #c3a5d6; }
+.insc__bandera--amarillo .insc__bandera-tela { fill: #f3af3d; }
+.insc__bandera--celeste .insc__bandera-tela { fill: #81c9ef; }
+.insc__fechas { font-size: 1.05rem; letter-spacing: 0.03em; }
+.insc__nombre { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--azul); }
+.insc__detalle { display: block; font-size: 0.9rem; line-height: 1.45; }
+
+/* Requisitos y documentación */
+.insc__requisitos { margin-top: 30px; }
+.insc__req-titulo {
+  font-family: var(--fuente); font-variation-settings: normal;
+  background: #8fd0f2; color: var(--azul-oscuro);
+  border-radius: 999px; padding: 8px 20px 7px; text-align: center;
+  font-size: 1rem; font-weight: 800; letter-spacing: 0.08em;
+}
+.insc__req-lista { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.insc__req { display: flex; gap: 14px; align-items: flex-start; padding: 2px 24px; }
+.insc__req + .insc__req { border-left: 3px solid var(--azul); }
+.insc__req strong { display: block; color: var(--azul); font-size: 0.95rem; letter-spacing: 0.02em; }
+.insc__forma { flex: none; width: 34px; height: 34px; }
+.insc__consultas { margin-top: 24px; font-size: 0.95rem; }
+
+@media (max-width: 700px) {
+  .insc__pinguino { width: 64px; top: 0; right: 0; }
+  .insc__titulo { padding-right: 70px; }
+  .insc__camino { grid-template-columns: 1fr; gap: 18px; padding-left: 4px; }
+  .insc__camino::before { left: 19px; right: auto; top: 20px; bottom: 20px; border-top: 0; border-left: 3px dashed #8fd0f2; }
+  .insc__etapa { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; row-gap: 4px; }
+  .insc__bandera { grid-row: 1 / span 3; }
+  .insc__fechas, .insc__nombre, .insc__detalle { grid-column: 2; justify-self: start; }
+  .insc__req-lista { grid-template-columns: 1fr; gap: 14px; }
+  .insc__req { padding: 0; }
+  .insc__req + .insc__req { border-left: 0; border-top: 2px solid var(--linea); padding-top: 14px; }
+  .insc__req-titulo { font-size: 0.9rem; }
+}
+.insc__bandera { width: 38px; height: 46px; }
+.insc__camino::before { right: calc((100% - 56px) / 3 - 10px); top: 26px; }
+@media (max-width: 700px) {
+  .insc__titulo { font-size: 1.6rem; padding-right: 0; }
+  .insc__pinguino { width: 52px; top: 46px; }
+  .insc__camino::before { right: auto; top: 22px; }
+}
