@@ -1778,3 +1778,6 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 .apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--verde    { background: #8ad6c4; }
 .apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--lila     { background: #cdb6df; }
 .apartados__botones .enlace-indicador[aria-expanded="true"] .ovalo-titulo--amarillo { background: #f6c467; }
+
+/* Salas: el concepto (Exploración, Abstracción, Curiosidad) es el título de la ficha */
+.ficha__concepto { text-transform: uppercase; letter-spacing: 0.12em; font-size: 1rem; }

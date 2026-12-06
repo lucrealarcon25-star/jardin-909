@@ -665,8 +665,11 @@
         contenido: h("div", { class: "ficha" },
           h("div", { class: "ficha__imagen ficha__imagen--circulo" }, imagen(s.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
-            tituloFicha(s.nombre, s.id),
-            vacio(s.valor) ? null : h("p", { class: "ficha__valor ovalo--" + s.id }, s.valor),
+            // Sin repetir "Sala Lila": queda solo el concepto de la sala, en el óvalo de su color
+            vacio(s.valor) ? tituloFicha(s.nombre, s.id)
+              : h("h3", { class: "solapa__titulo" },
+                  h("span", { class: "ovalo-titulo ovalo-titulo--" + s.id + " ficha__concepto" }, s.valor),
+                  h("span", { class: "visualmente-oculto" }, " – " + s.nombre)),
             vacio(s.animal) ? null : h("p", { class: "ficha__animal" }, conResaltados(s.animal)),
             bloqueTexto(s.descripcion),
             datos.childNodes.length ? datos : null
