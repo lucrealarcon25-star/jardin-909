@@ -70,11 +70,17 @@
 
   // Convierte un texto largo en párrafos (separados por una línea en blanco)
   // Convierte **palabras** en resaltado azul (negrita), de forma segura
+  // También convierte [[texto]] en un óvalo celeste (como las fechas de las piezas de Instagram)
   function conResaltados(texto) {
-    var partes = String(texto).split(/\*\*(.+?)\*\*/g);
-    return partes.map(function (t, i) {
-      return i % 2 ? h("strong", { class: "resaltado" }, t) : document.createTextNode(sinConectoresColgados(t));
+    var trozos = String(texto).split(/\[\[(.+?)\]\]/g);
+    var nodos = [];
+    trozos.forEach(function (trozo, j) {
+      if (j % 2) { nodos.push(h("span", { class: "ovalo" }, trozo)); return; }
+      String(trozo).split(/\*\*(.+?)\*\*/g).forEach(function (t, i) {
+        nodos.push(i % 2 ? h("strong", { class: "resaltado" }, t) : document.createTextNode(sinConectoresColgados(t)));
+      });
     });
+    return nodos;
   }
 
   function parrafos(texto) {
@@ -620,7 +626,7 @@
           h("div", { class: "ficha__imagen ficha__imagen--circulo" }, imagen(s.imagen, "ficha__img")),
           h("div", { class: "ficha__texto" },
             h("h3", { class: "solapa__titulo" }, s.nombre),
-            vacio(s.valor) ? null : h("p", { class: "ficha__valor" }, s.valor),
+            vacio(s.valor) ? null : h("p", { class: "ficha__valor ovalo--" + s.id }, s.valor),
             vacio(s.animal) ? null : h("p", { class: "ficha__animal" }, conResaltados(s.animal)),
             bloqueTexto(s.descripcion),
             datos.childNodes.length ? datos : null
@@ -849,7 +855,7 @@
       var hijos = contenido.filter(Boolean);
       if (!hijos.length) return null;
       return h("div", { class: "contacto__columna" },
-        h("h3", { class: "contacto__titulo" }, titulo), hijos);
+        h("h3", { class: "contacto__titulo" }, h("span", { class: "ovalo" }, titulo)), hijos);
     }
 
     // Dirección

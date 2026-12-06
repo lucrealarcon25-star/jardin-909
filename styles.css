@@ -1668,3 +1668,12 @@ main > .trama { display: none; }
   pointer-events: none;
 }
 @media (max-width: 600px) { .pie::before { background-size: 194px 215px; } }
+
+/* Óvalo con el color de cada sala */
+.ovalo--lila    { background: #e2d4ee; }
+.ovalo--celeste { background: var(--celeste-ovalo); }
+.ovalo--verde   { background: #c6ebe1; }
+
+/* Óvalos dentro de un texto (fechas de Inscripciones, etc.) y en los títulos de Contacto */
+p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertical-align: 1px; }
+.contacto__titulo .ovalo { font-size: 0.75rem; margin-bottom: 4px; }

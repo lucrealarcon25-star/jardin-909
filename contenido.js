@@ -10,6 +10,8 @@
      Ejemplo: "Primer párrafo.\n\nSegundo párrafo."
    - Para resaltar palabras en negrita y azul institucional, escribilas
      entre dobles asteriscos. Ejemplo: "un enfoque de **derechos**"
+   - Para poner una palabra o fecha dentro del óvalo celeste, escribila
+     entre dobles corchetes. Ejemplo: "[[20 de noviembre]]"
 
    CAMPOS VACÍOS ("")
    - Mientras "modoPropuesta" esté en true, los campos vacíos se ven
@@ -259,7 +261,7 @@ window.CONTENIDO = {
         categoria: "comunicaciones",
         fecha: "",
         resumen: "Fechas, requisitos y documentación para el **ciclo lectivo 2027**.",
-        texto: "Recibimos a niñas y niños de **2 a 5 años**, en **turno mañana** (de 8:00 a 12:00) y **turno tarde** (de 13:00 a 17:00).\n\n**Del 12 al 23 de octubre.** Ratificación de matrícula 2027 y preinscripción de hermanas y hermanos.\n\n**Del 9 al 20 de noviembre.** Inscripción por ingreso general y pases.\n\n**Del 27 de noviembre al 4 de diciembre.** Confirmación de las vacantes asignadas y exhibición de los listados oficiales.\n\n**Documentación.** DNI, partida de nacimiento y carnet de vacunación al día. Las planillas de inscripción se adquieren en la cooperadora ($3.000) y se presentan en folio.\n\nPor consultas, acercate al jardín en **Beruti 488** o llamanos al **(011) 3758-1782**.",
+        texto: "Recibimos a niñas y niños de **2 a 5 años**, en **turno mañana** (de 8:00 a 12:00) y **turno tarde** (de 13:00 a 17:00).\n\n[[Del 12 al 23 de octubre]] Ratificación de matrícula 2027 y preinscripción de hermanas y hermanos.\n\n[[Del 9 al 20 de noviembre]] Inscripción por ingreso general y pases.\n\n[[Del 27 de noviembre al 4 de diciembre]] Confirmación de las vacantes asignadas y exhibición de los listados oficiales.\n\n[[Documentación]] DNI, partida de nacimiento y carnet de vacunación al día. Las planillas de inscripción se adquieren en la cooperadora ($3.000) y se presentan en folio.\n\nPor consultas, acercate al jardín en **Beruti 488** o llamanos al **(011) 3758-1782**.",
         enlace: { texto: "", url: "" },
         ejemplo: false
       },
