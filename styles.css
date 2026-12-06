@@ -879,8 +879,8 @@ main { position: relative; isolation: isolate; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("assets/tramas/trama-formas.png") repeat;
-  background-size: 303px 136px;
+  background: url("assets/tramas/trama-formas-dispersa.png") repeat;
+  background-size: 900px 620px; /* formas grandes y dispersas */
   opacity: var(--trama-secciones);
   transition: opacity .4s ease;
   pointer-events: none;
@@ -893,7 +893,7 @@ main { position: relative; isolation: isolate; }
 .contacto-mapa__marco { background-color: var(--blanco); }
 
 @media (max-width: 600px) {
-  .trama { background-size: 227px 102px; }
+  .trama { background-size: 540px 372px; }
 }
 
 /* ================================================================
@@ -1649,3 +1649,6 @@ h3,
 /* La línea de la portada llega hasta el final del título (el renglón más largo) */
 .portada__titulo { width: fit-content; }
 .portada__titulo::after { width: 100%; }
+
+/* Sin la línea celeste debajo del encabezado (arriba de cada sección) */
+.seccion__interior::before { display: none; }

@@ -82,7 +82,7 @@ Fondo crema (`--crema`), la trama suave de fondo y también en el pie y el óval
 
 ## Trama de fondo
 
-La trama de formas orgánicas, la misma de las piezas de Instagram (`assets/tramas/trama-formas.png`, módulo de 303 × 136 px que empalma sin cortes; la anterior, `trama-marina.png`, queda guardada) se repite de fondo en todas las páginas, muy suave para que no compita con el contenido. Cuando se abre un panel, se desvanece para que el texto se lea mejor, y vuelve al cerrarlo. La intensidad se cambia en `styles.css`: `--trama-portada` y `--trama-secciones` (0 = invisible, 1 = plena).
+La trama de formas orgánicas, la misma de las piezas de Instagram (`assets/tramas/trama-formas-dispersa.png`: formas grandes y separadas, armadas con las de `trama-formas.png`; la anterior, `trama-marina.png`, queda guardada) se repite de fondo en todas las páginas, muy suave para que no compita con el contenido. Cuando se abre un panel, se desvanece para que el texto se lea mejor, y vuelve al cerrarlo. La intensidad se cambia en `styles.css`: `--trama-portada` y `--trama-secciones` (0 = invisible, 1 = plena).
 
 ## Contacto: mapa y formulario
 
