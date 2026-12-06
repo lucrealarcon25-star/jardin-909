@@ -1877,3 +1877,9 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 /* El zoom del renglón al pasar/enfocar no debe hacer que la página se ensanche */
 .filtros > #novedades-panel .enlace-indicador { width: 100%; max-width: 100%; transform-origin: left center; }
 #novedades .seccion__interior { overflow-x: clip; }
+
+/* Solo lleva óvalo lo último que está abierto: si dentro de Comunicaciones (o Experiencias)
+   hay una publicación abierta, el renglón de la sección vuelve a verse sin óvalo. */
+.filtros:has(#novedades-panel .enlace-indicador[aria-expanded="true"]) .filtros__tab[aria-expanded="true"] .filtros__nombre {
+  padding: 0; background: none; font-weight: 700; letter-spacing: normal;
+}
