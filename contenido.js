@@ -261,16 +261,16 @@ window.CONTENIDO = {
         categoria: "comunicaciones",
         fecha: "",
         resumen: "Fechas, requisitos y documentación para el **ciclo lectivo 2027**.",
-        // Ficha con el diseño de la pieza de Instagram (recorrido de fechas, requisitos e ilustración)
+        // Ficha de inscripciones: cronograma con las fechas en óvalos de color y requisitos
         inscripciones: {
           titulo: "Inscripciones",
           anio: "2027",
-          edades: "Niñas y niños de 2 a 5 años",
+          edades: "Recibimos a niñas y niños de **2 a 5 años**.",
           turnos: "**Turno mañana** de 8:00 a 12:00 · **Turno tarde** de 13:00 a 17:00",
           etapas: [
-            { fechas: "12/10 al 23/10", nombre: "Ratificación y hermanos", detalle: "Ratificación de matrícula 2027 y preinscripción de hermanas y hermanos.", color: "verde" },
-            { fechas: "09/11 al 20/11", nombre: "Ingreso y pases", detalle: "Inscripción por ingreso general y pases.", color: "lila" },
-            { fechas: "27/11 al 04/12", nombre: "Vacantes y listados", detalle: "Confirmación de las vacantes asignadas y exhibición de los listados oficiales.", color: "amarillo" }
+            { fechas: "Del 12 al 23 de octubre", nombre: "Ratificación y hermanos", detalle: "Ratificación de matrícula 2027 y preinscripción de hermanas y hermanos.", color: "verde" },
+            { fechas: "Del 9 al 20 de noviembre", nombre: "Ingreso y pases", detalle: "Inscripción por ingreso general y pases.", color: "lila" },
+            { fechas: "Del 27 de noviembre al 4 de diciembre", nombre: "Vacantes y listados", detalle: "Confirmación de las vacantes asignadas y exhibición de los listados oficiales.", color: "amarillo" }
           ],
           requisitos: [
             { nombre: "Documentos personales y de salud", detalle: "DNI, partida de nacimiento y carnet de vacunación al día.", forma: "triangulo" },
