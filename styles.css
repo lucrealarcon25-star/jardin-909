@@ -1664,7 +1664,7 @@ main > .trama { display: none; }
   background: url("assets/tramas/trama-marina.png") repeat; /* trama de formas geométricas */
   background-size: 242px 269px;
   background-position: center;
-  opacity: 0.2;
+  opacity: 0.12;
   pointer-events: none;
 }
 @media (max-width: 600px) { .pie::before { background-size: 194px 215px; } }
