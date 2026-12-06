@@ -1661,10 +1661,10 @@ main > .trama { display: none; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("assets/tramas/trama-formas-ordenada.png") repeat;
-  background-size: 360px 200px;
-  background-position: center calc(50% - 50px); /* una fila entera, centrada en el zócalo */
-  opacity: 0.3;
+  background: url("assets/tramas/trama-marina.png") repeat; /* trama de formas geométricas */
+  background-size: 242px 269px;
+  background-position: center;
+  opacity: 0.28;
   pointer-events: none;
 }
-@media (max-width: 600px) { .pie::before { background-size: 270px 150px; } }
+@media (max-width: 600px) { .pie::before { background-size: 194px 215px; } }
