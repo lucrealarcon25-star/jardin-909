@@ -1819,3 +1819,27 @@ p .ovalo { margin-right: 6px; padding: 3px 12px 2px; font-size: 0.75rem; vertica
 /* El concepto dentro de la ficha de salas y proyectos: óvalo chico, como dato */
 .ficha__valor.ovalo { margin-top: 0; }
 .novedad:has([aria-expanded="true"]) .novedad__titulo { display: block; width: fit-content; }
+
+/* ---------- Novedades: pestañas con el mismo sistema que las listas ----------
+   Pico amarillo adelante; la pestaña elegida, con el pico hacia abajo y el nombre en el óvalo celeste.
+   La lista queda justo debajo de las pestañas (como en El jardín). */
+.filtros { gap: 6px 26px; }
+.filtros__tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 0 !important;
+  font-size: 1.0625rem; font-weight: 700; color: var(--azul);
+}
+.filtros__tab[aria-selected="true"]::before { display: none; }
+.filtros__tab .pico { width: 11px; height: 13px; transition: transform .2s ease; }
+.filtros__tab[aria-selected="true"] .pico { transform: rotate(90deg); }
+.filtros__nombre { border-radius: 999px; transition: background-color .2s ease, padding .2s ease; }
+.filtros__tab[aria-selected="true"] .filtros__nombre {
+  padding: 6px 18px 5px; background: #8fd0f2; color: var(--azul-oscuro); font-weight: 800; letter-spacing: 0.04em;
+}
+.modo-solapas #novedades #novedades-panel { margin-block: 14px 0; }
+@media (max-width: 600px) {
+  .filtros { gap: 6px 12px; flex-wrap: nowrap; }
+  .filtros__tab { font-size: 0.95rem; gap: 6px; }
+  .filtros__tab[aria-selected="true"] .filtros__nombre { padding: 5px 12px 4px; letter-spacing: 0.02em; }
+}

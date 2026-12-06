@@ -851,7 +851,7 @@
         "aria-controls": "novedades-panel",
         "aria-selected": i === 0 ? "true" : "false",
         tabindex: i === 0 ? "0" : "-1"
-      }, f.texto);
+      }, pico("pico"), h("span", { class: "filtros__nombre" }, f.texto)); // mismo sistema que las listas: pico + óvalo al elegir
       tab.addEventListener("click", function () { activar(i, false); });
       filtros.appendChild(tab);
       return tab;
